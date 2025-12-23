@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система учета канцелярии</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header>
+            <div class="header-top">
+                <h1><i class=""></i> Учет канцелярии</h1>
+                <div class="nav-buttons">
+                    <button class="nav-btn" id="about-btn">
+                        <i class="fas fa-info-circle"></i> О нас
+                    </button>
+                    <button class="nav-btn" id="program-btn">
+                        <i class="fas fa-laptop-code"></i> О программе
+                    </button>
+                    <button class="nav-btn" id="help-btn">
+                        <i class="fas fa-question-circle"></i> Справка
+                    </button>
+                </div>
+            </div>
+            <p class="subtitle">Простая система учета канцелярских товаров</p>
+        </header>
+
+        <!-- Основной контент -->
+        <main>
+            <!-- Статистика сверху -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: #0000;">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-items">0</h3>
+                        <p>Всего позиций</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: #0000;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="low-stock">0</h3>
+                        <p>Низкий запас</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: #0000;">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-transactions">0</h3>
+                        <p>Операций</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-wrapper">
+                <!-- Левая колонка: Формы -->
+                <div class="left-column">
+                    <!-- Форма добавления/пополнения -->
+                    <section class="form-section">
+                        <h2><i class="fas fa-plus-circle"></i> Пополнение запасов</h2>
+                        <form id="add-form">
+                            <div class="form-group">
+                                <label for="item-name"><i class=""></i> Наименование:</label>
+                                <input type="text" id="item-name" list="item-list" required placeholder="Выберите или введите новое">
+                                <datalist id="item-list">
+                                    <option value="Бумага А4">
+                                    <option value="Ручка шариковая">
+                                    <option value="Простой карандаш">
+                                    <option value="Скрепки">
+                                    <option value="Папка-скоросшиватель">
+                                    <option value="Стикеры">
+                                    <option value="Блокнот А5">
+                                    <option value="Маркер">
+                                    <option value="Корректор">
+                                    <option value="Степлер">
+                                </datalist>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="item-category"><i class=""></i> Категория:</label>
+                                <select id="item-category" required>
+                                    <option value="">Выберите категорию</option>
+                                    <option value="Бумага">Бумага</option>
+                                    <option value="Письменные принадлежности">Письменные принадлежности</option>
+                                    <option value="Папки">Папки</option>
+                                    <option value="Канцелярские мелочи">Канцелярские мелочи</option>
+                                    <option value="Блокноты">Блокноты</option>
+                                    <option value="Офисная техника">Офисная техника</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label for="item-quantity"><i class=""></i> Количество:</label>
+                                    <input type="number" id="item-quantity" min="1" value="1" required>
+                                </div>
+                                
+                                <div class="form-group half">
+                                    <label for="item-unit"><i class=""></i> Единица:</label>
+                                    <select id="item-unit" required>
+                                        <option value="шт">шт</option>
+                                        <option value="пачка">пачка</option>
+                                        <option value="упаковка">упаковка</option>
+                                        <option value="коробка">коробка</option>
+                                        <option value="блок">блок</option>
+                                        
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="min-quantity"><i class=""></i> Минимальный запас:</label>
+                                <input type="number" id="min-quantity" min="1" value="10" required>
+                                <span class="hint">Уведомление при достижении этого уровня</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="supplier"><i class=""></i> Поставщик (необязательно):</label>
+                                <input type="text" id="supplier" placeholder="Например: ОфисМаркет">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class=""></i> Добавить/Пополнить
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- Форма списания/выдачи -->
+                    <section class="form-section">
+                        <h2><i class="fas fa-minus-circle"></i> Списание/Выдача</h2>
+                        <form id="use-form">
+                            <div class="form-group">
+                                <label for="use-item"><i class=""></i> Выберите материал:</label>
+                                <select id="use-item" required>
+                                    <option value="">Выберите материал</option>
+                                    <!-- Здесь будут динамически добавляться варианты -->
+                                </select>
+                                <div class="stock-info" id="stock-info">
+                                    <span>Доступно: <strong id="available-stock">0</strong></span>
+                                    <span class="stock-warning" id="stock-warning" style="display: none;">
+                                        <i class="fas fa-exclamation-triangle"></i> Низкий запас!
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="use-quantity"><i class=""></i> Количество для списания:</label>
+                                <input type="number" id="use-quantity" min="1" value="1" required>
+                                <div class="quantity-controls">
+                                    <button type="button" class="btn-small" id="decrease-qty">-1</button>
+                                    <button type="button" class="btn-small" id="increase-qty">+1</button>
+                                    <button type="button" class="btn-small" id="use-half">½</button>
+                                    <button type="button" class="btn-small" id="use-all">Всё</button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="recipient"><i class=""></i> Получатель:</label>
+                                <input type="text" id="recipient" required placeholder="ФИО сотрудника">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="department"><i class=""></i> Отдел:</label>
+                                <select id="department" required>
+                                    <option value="">Выберите отдел</option>
+                                    <option value="Бухгалтерия">Бухгалтерия</option>
+                                    <option value="Отдел кадров">Отдел кадров</option>
+                                    <option value="IT-отдел">IT-отдел</option>
+                                    <option value="Отдел продаж">Отдел продаж</option>
+                                    <option value="Администрация">Администрация</option>
+                                    <option value="Склад">Склад</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="reason"><i class=""></i> Причина (необязательно):</label>
+                                <textarea id="reason" rows="2" placeholder="Например: для рабочих задач, совещание и т.д."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-danger">
+                                <i class="  "></i> Списать/Выдать
+                            </button>
+                        </form>
+                    </section>
+                </div>
+
+                <!-- Правая колонка: Запасы по категориям -->
+                <div class="right-column">
+                    <section class="inventory-section">
+                        <div class="section-header">
+                            <h2><i class=""></i> Запасы по категориям</h2>
+                            <div class="section-actions">
+                                <button id="refresh-btn" class="btn-icon" title="Обновить">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                                <button id="export-btn" class="btn-icon" title="Экспорт в CSV">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Фильтры -->
+                        <div class="filters">
+                            <input type="text" id="search-items" placeholder="Поиск по названию..." class="search-input">
+                            <select id="filter-category" class="filter-select">
+                                <option value="">Все категории</option>
+                                <option value="Бумага">Бумага</option>
+                                <option value="Письменные принадлежности">Письменные принадлежности</option>
+                                <option value="Папки">Папки</option>
+                                <option value="Канцелярские мелочи">Канцелярские мелочи</option>
+                                <option value="Блокноты">Блокноты</option>
+                                <option value="Офисная техника">Офисная техника</option>
+                            </select>
+                            <select id="filter-stock" class="filter-select">
+                                <option value="">Все запасы</option>
+                                <option value="low">Только низкий запас</option>
+                                <option value="normal">Нормальный запас</option>
+                                <option value="out">Нет в наличии</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Категории с запасами -->
+                        <div class="categories-container" id="categories-container">
+                            <!-- Здесь будут динамически добавляться категории -->
+                            <div class="loading">Загрузка данных...</div>
+                        </div>
+                        
+                        <!-- История операций -->
+                        <div class="history-section">
+                            <h3><i class="fas fa-history"></i> Последние операции</h3>
+                            <div class="history-list" id="history-list">
+                                <div class="history-empty">Операций пока нет</div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- Футер -->
+        <footer>
+            <p>Система учета канцелярии и бумаги © 2025 | Худи Антонина </p>
+            <div class="footer-actions">
+                <button id="clear-data" class="btn-text">Очистить все данные</button>
+                <button id="sample-data" class="btn-text">Загрузить пример данных</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальные окна для разделов -->
+    <div id="about-modal" class="modal info-modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-info-circle"></i> О нас</h3>
+            <div class="modal-body">
+                <p><strong>Система учета канцелярии и бумаги</strong> - это практическое решение для автоматизации учета канцелярских товаров в небольших офисах и организациях.</p>
+                
+                <h4>Цели проекта:</h4>
+                <ul>
+                    <li>Упрощение учета канцелярских принадлежностей</li>
+                    <li>Автоматизация контроля остатков</li>
+                    <li>Оптимизация процессов закупки</li>
+                    <li>Снижение расходов на канцелярию</li>
+                </ul>
+                
+                <h4>Для кого предназначена система:</h4>
+                <p>Система идеально подходит для:</p>
+                <ul>
+                    <li>Небольших офисов (5-50 сотрудников)</li>
+                    <li>Образовательных учреждений</li>
+                    <li>Государственных организаций</li>
+                    <li>Частных предприятий</li>
+                </ul>
+                
+                <p><strong>Разработчик:</strong> Худи Антонина<br>
+                <strong>Контакт:</strong> hudiaa1@std.tyuiu.ru</p>
+            </div>
+            <button class="btn btn-secondary close-modal">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="program-modal" class="modal info-modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-laptop-code"></i> О программе</h3>
+            <div class="modal-body">
+                <h4>Технические характеристики:</h4>
+                <ul>
+                    <li><strong>Версия:</strong> 1.0.0</li>
+                    <li><strong>Технологии:</strong> HTML5, CSS3, JavaScript</li>
+                    <li><strong>Хранение данных:</strong> LocalStorage браузера</li>
+                    <li><strong>Поддержка браузеров:</strong> Chrome, Firefox, Safari, Edge</li>
+                </ul>
+                
+                <h4>Основные функции:</h4>
+                <ul>
+                    <li> Учет канцелярских товаров</li>
+                    <li> Контроль остатков на складе</li>
+                    <li> Ведение истории операций</li>
+                    <li> Автоматическое определение низкого запаса</li>
+                    <li> Фильтрация и поиск товаров</li>
+                    <li> Экспорт данных в CSV</li>
+                    <li> Работа в офлайн-режиме</li>
+                </ul>
+                
+                <h4>Преимущества:</h4>
+                <ul>
+                    <li> Не требует установки - работает в браузере</li>
+                    <li> Быстрая и отзывчивая работа</li>
+                    <li> Данные хранятся локально</li>
+                    <li> Адаптивный дизайн для всех устройств</li>
+                    <li> Резервное копирование данных</li>
+                </ul>
+            </div>
+            <button class="btn btn-secondary close-modal">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="help-modal" class="modal info-modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-question-circle"></i> Справка</h3>
+            <div class="modal-body">
+                <h4>Краткое руководство пользователя:</h4>
+                
+                <h5>1. Пополнение запасов:</h5>
+                <ul>
+                    <li>Введите название товара или выберите из списка</li>
+                    <li>Укажите категорию и количество</li>
+                    <li>Задайте минимальный запас для уведомлений</li>
+                    <li>Нажмите "Добавить/Пополнить"</li>
+                </ul>
+                
+                <h5>2. Списание/выдача:</h5>
+                <ul>
+                    <li>Выберите товар из списка</li>
+                    <li>Укажите количество для списания</li>
+                    <li>Введите данные получателя и отдел</li>
+                    <li>Нажмите "Списать/Выдать"</li>
+                </ul>
+                
+                <h5>3. Просмотр запасов:</h5>
+                <ul>
+                    <li>Используйте фильтры для поиска нужных товаров</li>
+                    <li>Нажмите на категорию для разворачивания списка</li>
+                    <li>Цветовые индикаторы показывают уровень запаса</li>
+                </ul>
+                
+                <h5>Цветовые индикаторы:</h5>
+                <ul>
+                    <li><span class="normal-stock">Зеленый</span> - нормальный запас</li>
+                    <li><span class="low-stock">Красный</span> - низкий запас (требуется пополнение)</li>
+                    <li><span class="out-of-stock">Серый</span> - товар отсутствует</li>
+                </ul>
+                
+                <h5>Экспорт данных:</h5>
+                <p>Нажмите кнопку <i class="fas fa-download"></i> для экспорта всех данных в CSV-файл.</p>
+                
+                <h5>Восстановление данных:</h5>
+                <p>Если вы случайно удалили данные, используйте кнопку "Загрузить пример данных" в футере.</p>
+            </div>
+            <button class="btn btn-secondary close-modal">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно для подтверждения -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-title">Подтверждение</h3>
+            <p id="modal-message">Вы уверены?</p>
+            <div class="modal-buttons">
+                <button id="modal-cancel" class="btn btn-secondary">Отмена</button>
+                <button id="modal-confirm" class="btn btn-primary">Подтвердить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification">
+        <span id="notification-text"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
